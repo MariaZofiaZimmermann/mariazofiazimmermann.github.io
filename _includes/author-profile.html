@@ -74,27 +74,10 @@
 
   {% if author.email %}
   <div class="profile-email" style="font-size: 13px; overflow-wrap: anywhere; margin: 0.6em 0;">
-    <a href="mailto:{{ author.email | escape }}" style="overflow-wrap: anywhere; text-decoration: underline;">
-      {{ author.email | escape }}
+    <a href="mailto:{{ author.email | escape }}" style="color: #000 !important; text-decoration: none; overflow-wrap: anywhere;">
+      <i class="fas fa-fw fa-envelope icon-pad-right" aria-hidden="true"></i>{{ author.email | escape }}
     </a>
-    <button type="button" class="profile-copy-email" data-email="{{ author.email | escape }}" style="display: block; font-size: 12px; cursor: pointer; margin-top: 4px;">Copy email</button>
-    <span class="profile-copy-status" role="status"></span>
   </div>
-  <script>
-    (() => {
-      const box = document.currentScript.previousElementSibling;
-      const button = box.querySelector('.profile-copy-email');
-      const status = box.querySelector('.profile-copy-status');
-      button.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(button.dataset.email);
-          status.textContent = 'Copied!';
-        } catch (error) {
-          status.textContent = 'Please select and copy the address manually.';
-        }
-      });
-    })();
-  </script>
   {% endif %}
 
   <div class="author__urls-wrapper">
