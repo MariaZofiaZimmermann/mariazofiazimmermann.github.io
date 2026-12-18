@@ -4,10 +4,9 @@ author_profile: true
 permalink: /
 title:
 ---
-
 <style>
 .page__content p {
-  font-size: 16px;
+  font-size: 14px !important;
   line-height: 1.6;
   margin-bottom: 1.2em;
 }
