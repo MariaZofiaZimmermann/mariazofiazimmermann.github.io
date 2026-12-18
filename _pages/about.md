@@ -7,7 +7,7 @@ title:
 
 <style>
 .page__content p {
-  font-size: 14px !important;
+  font-size: 15px !important;
   line-height: 1.6;
   margin-bottom: 1.2em;
 }
