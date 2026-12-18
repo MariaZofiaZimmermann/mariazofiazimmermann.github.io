@@ -46,7 +46,7 @@
       };
       const start = performance.now();
       setInterval(() => {
-        const next = !reduced.matches && (performance.now() - start) % 60000 >= 50000;
+        const next = !reduced.matches && (performance.now() - start) % 30000 >= 20000;
         if (next !== automatic) { automatic = next; manual = null; render(); }
       }, 200);
       avatar.addEventListener('pointerenter', e => {
