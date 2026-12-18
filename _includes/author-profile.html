@@ -6,13 +6,65 @@
 
 <div itemscope itemtype="http://schema.org/Person">
 
+  <style>
+    .avatar-switch { position: relative; display: inline-block; cursor: pointer; width: 120px; max-width: 100%; aspect-ratio: 1 / 1; vertical-align: middle; }
+    .author__avatar .avatar-switch > img { display: block; width: 100%; height: 100%; max-width: none; box-sizing: border-box; object-fit: cover; border-radius: 50%; }
+    .avatar-switch > .avatar-second {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0; transition: opacity 1.5s ease-in-out;
+    }
+    .avatar-switch.show-portrait > .avatar-second { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-switch > .avatar-second { transition: none; }
+    }
+  </style>
   <div class="author__avatar">
-    {% if author.avatar contains "://" %}
-    	<img src="{{ author.avatar }}" alt="{{ author.name }}"  fetchpriority="high" />
-    {% else %}
-    	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}"  fetchpriority="high" />
-    {% endif %}
+    <div class="avatar-switch" tabindex="0" role="button" aria-pressed="false" aria-label="Switch profile photo">
+      {% if author.avatar contains "://" %}
+        <img src="{{ author.avatar }}" alt="Ostrich" fetchpriority="high" />
+      {% else %}
+        <img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" alt="Ostrich" fetchpriority="high" />
+      {% endif %}
+      <img src="{{ base_path }}/images/maria.png" class="avatar-second" alt="{{ author.name }}" />
+    </div>
   </div>
+  <script>
+    (() => {
+      const avatar = document.currentScript.previousElementSibling.querySelector('.avatar-switch');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let hovered = false;
+      let manual = null;
+      let automatic = false;
+      const render = () => {
+        const value = hovered || (manual ?? automatic);
+        avatar.classList.toggle('show-portrait', value);
+        avatar.setAttribute('aria-pressed', String(value));
+      };
+      const toggle = () => {
+        manual = !avatar.classList.contains('show-portrait');
+        render();
+      };
+      const start = performance.now();
+      setInterval(() => {
+        const next = !reduced.matches && (performance.now() - start) % 60000 >= 50000;
+        if (next !== automatic) { automatic = next; manual = null; render(); }
+      }, 200);
+      avatar.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') { hovered = true; render(); }
+      });
+      avatar.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'mouse') { hovered = false; manual = null; render(); }
+      });
+      avatar.addEventListener('pointerup', e => {
+        if (e.pointerType !== 'mouse') toggle();
+      });
+      avatar.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); toggle();
+        }
+      });
+    })();
+  </script>
 
   <div class="author__content">
     <h3 class="author__name">
