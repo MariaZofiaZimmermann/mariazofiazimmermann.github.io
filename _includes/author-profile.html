@@ -11,7 +11,7 @@
     .author__avatar .avatar-switch > img { display: block; width: 100%; height: 100%; max-width: none; box-sizing: border-box; object-fit: cover; border-radius: 50%; }
     .avatar-switch > .avatar-second {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0; transition: opacity 1.5s ease-in-out;
+      object-fit: cover; opacity: 0; transition: opacity 2s ease-in-out;
     }
     .avatar-switch.show-portrait > .avatar-second { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
@@ -55,7 +55,7 @@
       };
       const start = performance.now();
       setInterval(() => {
-        const next = !reduced.matches && (performance.now() - start) % 30000 >= 20000;
+        const next = !reduced.matches && (performance.now() - start) % 34000 >= 15000 && (performance.now() - start) % 34000 < 32000;
         if (next !== automatic) { automatic = next; manual = null; render(); }
       }, 200);
       avatar.addEventListener('pointerenter', e => {
