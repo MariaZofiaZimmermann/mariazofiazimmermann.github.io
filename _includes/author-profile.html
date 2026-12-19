@@ -1,4 +1,4 @@
-{% include base_path %}
+% include base_path %}
 
 {% if page.author and site.data.authors[page.author] %}
   {% assign author = site.data.authors[page.author] %}{% else %}{% assign author = site.author %}
@@ -25,6 +25,28 @@
       #main > .sidebar { width: 285px; }
       #main > .page, #main > .archive { width: calc(100% - 315px); }
       .profile-email a span { white-space: nowrap; }
+    }
+    @media screen and (max-width: 767px) {
+      .author__avatar .avatar-switch {
+        display: block;
+        width: 90px !important;
+        height: 90px !important;
+        min-width: 90px;
+        max-width: 90px;
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+      .author__avatar .avatar-switch > img {
+        width: 90px !important;
+        height: 90px !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
     }
   </style>
   <div class="author__avatar">
